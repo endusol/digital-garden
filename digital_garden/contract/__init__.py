@@ -13,6 +13,7 @@ from digital_garden.contract.contract_rule_7 import ContractRule7
 from digital_garden.contract.contract_rule_8 import ContractRule8
 from digital_garden.exceptions import ContractViolationException
 
+
 _RULES: list[type[ContractRule]] = [
     ContractRule1,
     ContractRule2,
@@ -24,7 +25,7 @@ _RULES: list[type[ContractRule]] = [
     ContractRule8
 ]
 _NAMES = [_.name for _ in _RULES]
-assert len(_NAMES) == len(set(_NAMES)), 'Contract name collision!'
+assert len(_NAMES) == len(set(_NAMES)), 'Contract rules names collision: names must be unique!'
 _CONTRACT: dict[str, type[ContractRule]] = {r.name: r for r in _RULES}
 
 

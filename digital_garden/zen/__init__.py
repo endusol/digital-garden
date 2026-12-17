@@ -9,7 +9,7 @@ _PRINCIPLES: list[type[ZenPrinciple]] = [
     ZenPrinciple1
 ]
 _NAMES = [_.name for _ in _PRINCIPLES]
-assert len(_NAMES) == len(set(_NAMES)), 'Zen name collision!'
+assert len(_NAMES) == len(set(_NAMES)), 'Zen principles names collision: names must be unique!'
 _ZEN: dict[str, type[ZenPrinciple]] = {p.name: p for p in _PRINCIPLES}
 
 
