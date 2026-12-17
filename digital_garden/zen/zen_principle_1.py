@@ -1,8 +1,12 @@
-"""TODO: add description"""
+"""
+Each note captures exactly one idea or concept, but is completely enough to be understood
+on its own - without navigating to other notes. A concept warrants its own note only if
+it has genuine reuse potential as an independent entity across multiple contexts.
+"""
 from digital_garden.zen.zen_principle import ZenPrinciple
 
 
 class ZenPrinciple1(ZenPrinciple):
-    name = 'document-atomicity'
+    name = 'document-atomicity-and-self-containment'
     # noinspection unresolved-references
     description = __doc__.strip()
