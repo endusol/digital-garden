@@ -12,6 +12,7 @@ Each `tags` value must comply with the following structure:
 import re
 from digital_garden.contract.contract_rule import ContractRule
 from digital_garden.exceptions import ContractViolationException
+from digital_garden.enum import RequiredFrontmatterFields
 
 
 class ContractRule7(ContractRule):
@@ -33,7 +34,7 @@ class ContractRule7(ContractRule):
         content = cls.REGEX_MD_CODE_BLOCKS.sub('', content)
         content = cls.REGEX_NO            .sub('', content)
         content_tags = cls.REGEX_OBSIDIAN_TAG.findall(content)
-        frontmatter_tags = document.frontmatter.get('tags')
+        frontmatter_tags = document.frontmatter.get(RequiredFrontmatterFields.TAGS)
         frontmatter_tags = frontmatter_tags if isinstance(frontmatter_tags, list) else []
         tags = set(content_tags + frontmatter_tags)
         invalid_tags = {t for t in tags if not cls.REGEX_DIGITAL_GARDEN_TAG.fullmatch(t)}

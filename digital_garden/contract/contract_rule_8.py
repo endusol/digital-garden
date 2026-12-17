@@ -2,6 +2,7 @@
 import re
 from digital_garden.contract.contract_rule import ContractRule
 from digital_garden.exceptions import ContractViolationException
+from digital_garden.enum import RequiredFrontmatterFields
 
 
 class ContractRule8(ContractRule):
@@ -12,7 +13,7 @@ class ContractRule8(ContractRule):
 
     @classmethod
     def check(cls, document):
-        aliases = document.frontmatter.get('aliases')
+        aliases = document.frontmatter.get(RequiredFrontmatterFields.ALIASES)
         aliases = aliases if isinstance(aliases, list) else []
         invalid_aliases = {a for a in aliases if not cls.REGEX_DIGITAL_GARDEN_ALIAS.fullmatch(a)}
         if invalid_aliases:
